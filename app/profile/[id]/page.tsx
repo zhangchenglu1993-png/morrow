@@ -77,7 +77,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
             <h2>{isMe ? "我留下的美好" : "TA 留下的美好"}</h2>
             <p>{profile.posts.length} 条公开或仅本人可见的记录。</p>
           </div>
-          {isMe ? <Link href="/compose">记录此刻 →</Link> : null}
+          {isMe ? (
+            <span className="section-links">
+              <Link href="/compose">记录此刻 →</Link>
+              <Link href="/settings">账号设置 →</Link>
+            </span>
+          ) : null}
         </div>
         {profile.posts.length > 0 ? (
           <div className="feed">

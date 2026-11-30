@@ -5,6 +5,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { getInboxUnreadCount } from "@/lib/relationships";
 import { LogoutButton } from "@/components/logout-button";
 import { InstallPrompt } from "@/components/install-prompt";
+import { MobileMoreMenu } from "@/components/mobile-more-menu";
+import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { PwaRegister } from "@/components/pwa-register";
 
 export const metadata: Metadata = {
@@ -79,11 +81,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="header-actions">
               {user ? (
                 <>
+                  <MobileMoreMenu />
                   <Link className="user-chip" href={`/profile/${user.id}`}>
                     <span aria-hidden="true">{user.avatarEmoji}</span>
                     <span>{user.displayName}</span>
                   </Link>
-                  <LogoutButton />
+                  <span className="header-logout">
+                    <LogoutButton />
+                  </span>
                 </>
               ) : (
                 <>
@@ -114,6 +119,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </a>
           ) : null}
         </footer>
+        <MobileTabBar inboxUnread={inboxUnread} isLoggedIn={Boolean(user)} />
         <PwaRegister />
         <InstallPrompt />
       </body>
