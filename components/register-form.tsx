@@ -85,6 +85,9 @@ export function RegisterForm({ initialCode }: { initialCode: string }) {
     <section className="auth-card">
       <h2>接受邀请</h2>
       <p>邀请码只使用一次。进入前，请先同意这里珍惜的东西。</p>
+      <p className="auth-invite-note">
+        Morrow 是熟人邀请制，请向邀请你的朋友索取邀请码；没有邀请码可以先逛逛公开广场。
+      </p>
       <form className="form-stack" onSubmit={(event) => void submit(event)}>
         <div className="field">
           <label htmlFor="inviteCode">邀请码</label>

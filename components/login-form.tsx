@@ -82,6 +82,9 @@ export function LoginForm({ verified, verifyError }: { verified: boolean; verify
       <section className="auth-card">
         <h2>成员登录</h2>
         <p>用邀请时登记的邮箱进入。</p>
+        <p className="auth-invite-note">
+          Morrow 是熟人邀请制，请向邀请你的朋友索取邀请码；没有邀请码可以先逛逛公开广场。
+        </p>
         {verified ? <p className="form-success">邮箱验证完成，现在可以登录了。</p> : null}
         {verifyError ? (
           <p className="form-error">验证链接无效或已过期，请重新获取。</p>

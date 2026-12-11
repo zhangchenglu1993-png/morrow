@@ -28,8 +28,10 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
   const [reasons, setReasons] = useState<FeedbackReason[]>([]);
   const [submittingFlag, setSubmittingFlag] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [loginNotice, setLoginNotice] = useState(false);
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pressOrigin = useRef<{ x: number; y: number } | null>(null);
+  const suppressClick = useRef(false);
   const isAuthor = currentUserId === post.author.id;
   const prompt = promptForDay(post.promptDay ?? 1);
 
@@ -47,7 +49,7 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
 
   function requireLogin(): boolean {
     if (currentUserId) return true;
-    router.push("/login");
+    setLoginNotice(true);
     return false;
   }
 
@@ -73,9 +75,13 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
   }
 
   function startPress(event: React.PointerEvent) {
+    suppressClick.current = false;
     pressOrigin.current = { x: event.clientX, y: event.clientY };
     if (pressTimer.current) clearTimeout(pressTimer.current);
-    pressTimer.current = setTimeout(() => setMenuOpen(true), 600);
+    pressTimer.current = setTimeout(() => {
+      suppressClick.current = true;
+      setMenuOpen(true);
+    }, 600);
   }
 
   function movePress(event: React.PointerEvent) {
@@ -104,7 +110,10 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
   }
 
   async function submitFlag() {
-    if (!requireLogin()) return;
+    if (!requireLogin()) {
+      setMenuOpen(false);
+      return;
+    }
     if (reasons.length === 0) {
       setMessage("请选择至少一个反馈原因。");
       return;
@@ -146,6 +155,17 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
 
   const mediaClass = post.media.length === 1 ? "media-grid single" : "media-grid";
 
+  function openPost(event: React.MouseEvent) {
+    if (suppressClick.current) {
+      suppressClick.current = false;
+      return;
+    }
+    const target = event.target as HTMLElement;
+    if (target.closest("a, button, input, textarea, select, video")) return;
+    if (window.getSelection()?.toString()) return;
+    router.push(`/p/${post.id}`);
+  }
+
   return (
     <article
       className={`post-card${featured ? " featured" : ""}`}
@@ -164,6 +184,7 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
     >
       <div
         className="post-press-zone"
+        onClick={openPost}
         onPointerDown={startPress}
         onPointerUp={clearPress}
         onPointerMove={movePress}
@@ -203,16 +224,13 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
       </div>
 
       {post.media.length > 0 ? (
-        <div className={mediaClass}>
+        <div className={mediaClass} onClick={openPost}>
           {post.media.map((media) =>
             media.kind === "image" ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <PostImage
                 key={media.id}
                 src={`/api/media/${media.id}`}
                 alt={`${post.author.displayName} 分享的照片`}
-                loading="lazy"
-                decoding="async"
               />
             ) : (
               <video
@@ -224,6 +242,20 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
               />
             )
           )}
+        </div>
+      ) : null}
+
+      {loginNotice && !currentUserId ? (
+        <div className="login-nudge">
+          <span>登录后，你也可以留下真实回应。</span>
+          <Link href="/login">去登录</Link>
+          <button
+            type="button"
+            aria-label="关闭提示"
+            onClick={() => setLoginNotice(false)}
+          >
+            ×
+          </button>
         </div>
       ) : null}
 
@@ -242,13 +274,16 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
               <span className="reaction-icon" aria-hidden="true">
                 {reaction.emoji}
               </span>
-              <span className="reaction-count">{post.reactionCounts[reaction.type]}</span>
+              <span className="reaction-label">{reaction.label}</span>
+              {post.reactionCounts[reaction.type] > 0 ? (
+                <span className="reaction-count">{post.reactionCounts[reaction.type]}</span>
+              ) : null}
             </button>
           ))}
         </div>
         {showLink ? (
           <Link className="post-meta-link" href={`/p/${post.id}`}>
-            评论 {post.commentCount}
+            查看详情 · 评论 {post.commentCount}
           </Link>
         ) : null}
       </div>
@@ -304,5 +339,26 @@ export function PostCard({ post, currentUserId, featured, showLink = true }: Pro
 
       {message ? <div className="toast" role="status">{message}</div> : null}
     </article>
+  );
+}
+
+function PostImage({ src, alt }: { src: string; alt: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <div className="media-fallback" role="img" aria-label="图片暂时无法显示">
+        图片暂时无法显示
+      </div>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
   );
 }

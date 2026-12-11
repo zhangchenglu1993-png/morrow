@@ -17,6 +17,10 @@ export default async function LeaderboardPage() {
         这里记录长期真实的参与和共同维护。榜上不公开贡献分数，也不存在购买、加速或付费等级。
       </p>
 
+      <p className="rank-note">
+        等级沿用秦制，发起人也从最低一级开始。我们不比谁更高，只记录谁为这片花园出过力。
+      </p>
+
       {session && myRank ? (
         <div className="proposal-card" style={{ marginBottom: 24 }}>
           <div className="author-line">

@@ -285,7 +285,12 @@ export function getProposals(viewerId?: string | null): ProposalView[] {
     decided_at: string | null;
   }>;
 
-  return proposals.map((proposal) => {
+  // 访客不展示明显的治理测试提案；成员仍可看到全部记录。
+  const visibleProposals = viewerId
+    ? proposals
+    : proposals.filter((proposal) => !isTestProposal(proposal.title));
+
+  return visibleProposals.map((proposal) => {
     const authorPoints = getUserPoints(proposal.author_id);
     const authorRank = rankForPoints(authorPoints);
     const endorsementCount = db
@@ -378,4 +383,12 @@ export function getCurrentRuleSnapshot() {
     dailyContributionCap: getSettingNumber("daily_contribution_cap", 60),
     eligibleVoters: eligibleVoterCount()
   };
+}
+
+function isTestProposal(title: string): boolean {
+  const value = title.trim().toLowerCase();
+  return (
+    ["tst", "test", "测试", "111", "asdf"].includes(value) ||
+    /^(tst|test|测试|111)+$/.test(value)
+  );
 }

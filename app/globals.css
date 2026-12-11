@@ -2565,6 +2565,14 @@ h3 {
   background: var(--paper-deep);
 }
 
+.more-backdrop {
+  z-index: 130;
+}
+
+.more-sheet {
+  z-index: 131;
+}
+
 .more-button {
   display: inline-flex;
   align-items: center;
@@ -2704,5 +2712,169 @@ h3 {
 @media (max-width: 640px) {
   .hero h1 {
     font-size: clamp(2.4rem, 11vw, 3.6rem);
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+.hero::after,
+.prompt-card::after {
+  z-index: 0;
+}
+
+.hero > div,
+.hero > aside,
+.prompt-card > div {
+  position: relative;
+  z-index: 1;
+}
+
+#plaza {
+  scroll-margin-top: 96px;
+}
+
+.hero-secondary {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+}
+
+.post-press-zone,
+.media-grid img {
+  cursor: pointer;
+}
+
+.media-grid video {
+  cursor: default;
+}
+
+.media-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  padding: 20px;
+  background: #e8e3d6;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.reaction-row {
+  gap: 2px;
+}
+
+.reaction-button {
+  min-height: 38px;
+  padding: 6px 9px;
+  gap: 4px;
+}
+
+.reaction-label {
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+}
+
+.login-nudge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 18px 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sun-soft);
+  border: 1px solid rgba(242, 184, 75, 0.5);
+  font-size: 0.8rem;
+}
+
+.login-nudge a {
+  font-weight: 650;
+}
+
+.login-nudge button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.comments-card .login-nudge {
+  margin: 14px 0 0;
+}
+
+.rank-note {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.profile-hero .rank-note {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.auth-invite-note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.footer-link {
+  flex-basis: 100%;
+  color: var(--ink-faint);
+  font-size: 0.74rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.github-note {
+  margin-top: 28px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+  color: var(--ink-faint);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.github-note a {
+  margin-left: 4px;
+}
+
+@media (max-width: 640px) {
+  .hero::after {
+    width: 150px;
+    height: 150px;
+    right: -46px;
+    top: -18px;
+    opacity: 0.55;
+  }
+
+  .prompt-card::after {
+    width: 150px;
+    height: 150px;
+    right: -100px;
+    top: -64px;
+    opacity: 0.5;
+  }
+
+  .reaction-button {
+    padding: 6px 6px;
+  }
+
+  .reaction-label {
+    font-size: 0.64rem;
   }
 }

@@ -39,6 +39,9 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
               ? `距离「${profile.user.rank.next.title}」还有 ${profile.user.rank.pointsToNext} 点有效贡献。`
               : "已抵达当前最高爵位。"}
           </p>
+          <p className="rank-note">
+            等级沿用秦制，发起人也从最低一级开始。我们不比谁更高，只记录谁为这片花园出过力。
+          </p>
         </div>
         <span className="rank-pill">
           第 {currentLevel} 级 · {profile.user.rank.current.title}

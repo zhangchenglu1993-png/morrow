@@ -37,7 +37,7 @@ export function InstallPrompt() {
 
     const timer = window.setTimeout(() => {
       setVisible(true);
-    }, 2500);
+    }, 9000);
 
     return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);

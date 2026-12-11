@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { CommentView } from "@/lib/queries";
@@ -18,6 +19,7 @@ export function CommentSection({ postId, comments, currentUserId, readOnly = fal
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [loginNotice, setLoginNotice] = useState(false);
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pressOrigin = useRef<{ x: number; y: number } | null>(null);
 
@@ -30,7 +32,7 @@ export function CommentSection({ postId, comments, currentUserId, readOnly = fal
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!currentUserId) {
-      router.push("/login");
+      setLoginNotice(true);
       return;
     }
     setBusy(true);
@@ -55,7 +57,7 @@ export function CommentSection({ postId, comments, currentUserId, readOnly = fal
 
   async function flag(commentId: string) {
     if (!currentUserId) {
-      router.push("/login");
+      setLoginNotice(true);
       return;
     }
     try {
@@ -144,6 +146,12 @@ export function CommentSection({ postId, comments, currentUserId, readOnly = fal
         <p className="field-hint">还没有评论。留下第一句真诚的回应。</p>
       )}
 
+      {!currentUserId && loginNotice ? (
+        <div className="login-nudge">
+          <span>登录后，你也可以留下真实回应。</span>
+          <Link href="/login">去登录</Link>
+        </div>
+      ) : null}
       {readOnly ? (
         <p className="field-hint">这条内容已由社区反馈隐藏，互动已经冻结。</p>
       ) : currentUserId ? (

@@ -8,6 +8,7 @@ import { InstallPrompt } from "@/components/install-prompt";
 import { MobileMoreMenu } from "@/components/mobile-more-menu";
 import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { PwaRegister } from "@/components/pwa-register";
+import { ScrollManager } from "@/components/scroll-manager";
 
 export const metadata: Metadata = {
   title: {
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#F7F3E8",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover"
@@ -108,6 +110,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <span>Morrow · 点滴美好</span>
           <span>Small joys, kept for tomorrow.</span>
           <span>真实记录，共同守护。</span>
+          <a
+            className="footer-link"
+            href="https://github.com/zhangchenglu1993-png/morrow"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Morrow 已开源，有想法或有技术，欢迎一起来管理和更新这个平台。
+          </a>
           {icpNumber ? (
             <a
               className="icp-link"
@@ -120,6 +130,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           ) : null}
         </footer>
         <MobileTabBar inboxUnread={inboxUnread} isLoggedIn={Boolean(user)} />
+        <ScrollManager />
         <PwaRegister />
         <InstallPrompt />
       </body>

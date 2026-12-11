@@ -3,6 +3,7 @@ import { PostCard } from "@/components/post-card";
 import { getActiveSession } from "@/lib/auth";
 import { getNextGathering, getNextJoinedGathering } from "@/lib/gatherings";
 import { relativeDayLabel } from "@/lib/calendar";
+import { PlazaLink } from "@/components/plaza-link";
 import {
   getAdminStats,
   getCurrentPrompt,
@@ -61,11 +62,9 @@ export default async function HomePage() {
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href={viewerId ? "/compose" : "/register"}>
-              {viewerId ? "记录此刻" : "接受邀请，开始记录"}
+              {viewerId ? "记录此刻" : "接受邀请，注册并开始记录"}
             </Link>
-            <Link className="button button-ghost" href="/governance">
-              看见共同治理
-            </Link>
+            <PlazaLink className="button button-ghost">先看看广场</PlazaLink>
           </div>
         </div>
         <aside className="hero-side">
@@ -91,6 +90,10 @@ export default async function HomePage() {
         </aside>
       </section>
 
+      <p className="hero-secondary">
+        <Link href="/governance">了解共同治理 →</Link>
+      </p>
+
       {featured ? (
         <section className="section" aria-labelledby="featured-title">
           <div className="section-heading">
@@ -112,7 +115,7 @@ export default async function HomePage() {
             <h3>今天的第一份美好，还在等你写下。</h3>
             <p>当有人分享、有人回应，今日精选会从真实反馈中自然出现。</p>
             <Link className="button button-sun" href={viewerId ? "/compose" : "/register"}>
-              {viewerId ? "记录今天" : "先看看如何加入"}
+              {viewerId ? "记录今天" : "使用邀请码注册"}
             </Link>
           </div>
         </section>
@@ -126,7 +129,7 @@ export default async function HomePage() {
             <p>每日问题只负责引导。你也可以自由记录与问题无关的小确幸。</p>
           </div>
           <Link className="button button-sun" href={viewerId ? "/compose" : "/register"}>
-            {viewerId ? "回应今天" : "加入后回应"}
+            {viewerId ? "回应今天" : "接受邀请后回应"}
           </Link>
         </div>
       </section>
@@ -172,13 +175,13 @@ export default async function HomePage() {
             <h3>成员们正在把线上的相伴，变成真实的相见。</h3>
             <p>加入之后，你也可以发起或参加一件小事。</p>
             <Link className="button button-sun" href="/register">
-              接受邀请
+              使用邀请码注册
             </Link>
           </div>
         )}
       </section>
 
-      <section className="section" aria-labelledby="feed-title">
+      <section className="section" id="plaza" aria-labelledby="feed-title">
         <div className="section-heading">
           <div>
             <p className="eyebrow">The living plaza</p>
@@ -206,7 +209,7 @@ export default async function HomePage() {
                 : "第一批受邀成员写下的文字、照片和视频，会在这里慢慢汇成一条河。"}
             </p>
             <Link className="button button-ghost" href="/register">
-              使用邀请码加入
+              使用邀请码注册
             </Link>
           </div>
         )}

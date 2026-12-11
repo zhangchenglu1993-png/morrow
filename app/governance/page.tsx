@@ -62,6 +62,17 @@ export default async function GovernancePage() {
           <p>第一条提案可以由任何受邀成员发起。达到联署后，它会进入公开讨论。</p>
         </div>
       )}
+
+      <p className="github-note">
+        Morrow 已开源，有想法或有技术，欢迎一起来管理和更新这个平台。{" "}
+        <a
+          href="https://github.com/zhangchenglu1993-png/morrow"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          去 GitHub 看看 →
+        </a>
+      </p>
     </div>
   );
 }
