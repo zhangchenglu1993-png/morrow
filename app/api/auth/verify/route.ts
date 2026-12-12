@@ -22,7 +22,14 @@ export async function GET(request: Request) {
     | { id: string; user_id: string; expires_at: string; used_at: string | null }
     | undefined;
 
-  if (!row || row.used_at || new Date(row.expires_at).getTime() <= Date.now()) {
+  if (!row) {
+    return NextResponse.redirect(new URL("/login?verify_error=1", url.origin));
+  }
+  // 邮件安全扫描可能提前打开链接；已经使用过的 token 视为验证成功。
+  if (row.used_at) {
+    return NextResponse.redirect(new URL("/login?verified=1", url.origin));
+  }
+  if (new Date(row.expires_at).getTime() <= Date.now()) {
     return NextResponse.redirect(new URL("/login?verify_error=1", url.origin));
   }
 

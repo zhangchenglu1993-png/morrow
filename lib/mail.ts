@@ -4,6 +4,7 @@ type SendEmailInput = {
   to: string;
   subject: string;
   html: string;
+  text?: string;
 };
 
 let smtpTransporter: Transporter | null = null;
@@ -34,7 +35,8 @@ export async function sendEmail(input: SendEmailInput): Promise<boolean> {
         from,
         to: input.to,
         subject: input.subject,
-        html: input.html
+        html: input.html,
+        text: input.text
       });
       return true;
     } catch (error) {
@@ -61,7 +63,8 @@ export async function sendEmail(input: SendEmailInput): Promise<boolean> {
       from,
       to: [input.to],
       subject: input.subject,
-      html: input.html
+      html: input.html,
+      text: input.text
     })
   });
   return response.ok;
@@ -76,11 +79,21 @@ export async function sendVerificationEmail(
     ""
   );
   const verifyUrl = `${appUrl}/api/auth/verify?token=${encodeURIComponent(token)}`;
-  const sent = await sendEmail({
-    to: email,
-    subject: "欢迎来到 Morrow：验证你的邮箱",
-    html: `<p>欢迎来到 Morrow / 点滴美好。</p><p><a href="${verifyUrl}">点击这里验证邮箱并进入广场</a></p><p>这条链接 24 小时内有效。</p>`
-  });
+  const subject = "欢迎来到 Morrow：验证你的邮箱";
+  const text = `欢迎来到 Morrow / 点滴美好。
+
+请打开下面的链接验证邮箱并进入广场：
+${verifyUrl}
+
+这条链接 24 小时内有效。`;
+  const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.7;color:#24322a">
+<p>欢迎来到 Morrow / 点滴美好。</p>
+<p><a href="${verifyUrl}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#375d35;color:#fffdf7;text-decoration:none">验证邮箱并进入广场</a></p>
+<p style="color:#5d6a60">如果按钮无法点击，请复制下面的链接到浏览器打开：</p>
+<p style="word-break:break-all;color:#5d6a60;font-size:13px">${verifyUrl}</p>
+<p>这条链接 24 小时内有效。</p>
+</div>`;
+  const sent = await sendEmail({ to: email, subject, html, text });
   return {
     sent,
     devUrl: process.env.NODE_ENV === "production" ? null : verifyUrl
